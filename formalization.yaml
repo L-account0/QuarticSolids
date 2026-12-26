@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: Integral homology, periods and differential ranks of quartic double solids
+  description: >-
+    For every smooth complex quartic double solid, integral third singular
+    homology is finitely generated. Given a complex subspace of functionals
+    complementary to its conjugate, the evaluation periods admit a discrete
+    lattice model with compact quotient. To compare relations among
+    quadrics in the reconstruction problem, we check two rational
+    specializations of the tangent calculation in Appendix A. Adding
+    the product of all four variables to the Fermat quartic preserves
+    the rank 84 on fixed relations but raises the combined rank from
+    115 to 118, the value predicted by the dimension of the group orbit.
+  authors: [Luke]
+  responsible_maintainers: [Luke]
+  license: Apache-2.0
+classification:
+  arxiv: [math.AG, math.AT]
+  msc2020: ["14J30", "55N10"]
+sources:
+  - title: Torelli up to isogeny for quartic double solids
+    authors: [Luke]
+    type: paper
+    id: "https://hexagonmath.org/2612.06066v1"
+    location: "Hexagon 2612.06066v1, 22 December 2026, Sections 1 and 3 and Appendix A, Finiteness by a tangent calculation"
+    relationship: adapts
+    note: >-
+      The first two statements isolate prerequisites for intermediate
+      Jacobians. Appendix A derives generic rank 118 for the map tracking
+      the kernel of multiplication under changes of basis. The six
+      specialized ranks refer to the separate audit below.
+  - title: "Quartic double solids and uniqueness up to isogeny"
+    type: other
+    id: "SHA-256 of check_quartic_ivhs.py, 26f94b7c8a5fcf197afe03052d19617a49114c583e887879cc48218d8ae39892"
+    location: "Internal mathematical audit, 22 December 2026, Reproducible cross-check"
+    relationship: formalizes
+    note: >-
+      The audit tabulates the six ranks for the two quartics. The Lean
+      proof uses explicit quotient coordinates and drops the common zero
+      rows in the separate form block. No public identifier is known.
+  - title: Algebraic Topology
+    authors: [Allen Hatcher]
+    type: book
+    location: "Cambridge University Press, 2002, section 2.1, barycentric subdivision and excision"
+    relationship: background
+related_formalizations: []
+status:
+  scope: >-
+    The first two results concern the complex point quotient.
+    The second requires explicit spanning and directness hypotheses.
+    The third verifies six rational ranks for two explicit quartics.
+    The geometric Hodge filtration, polarization and Torelli theorem are outside this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: Codex
+      tool_setup: "Lean 4 with Lake and Mathlib, SymPy for witness generation, local axiom audits and Comparator."
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "not tracked"
+        hardware: "local machine and API"
+      prompting_notes: >-
+        The human directed the choice of results and requested an
+        unconditional homology proof with explicit geometric hypotheses.
+  spend_usd: "not tracked"
+  notes: >-
+    The agent wrote and revised the Lean proofs, extracted this standalone
+    project and prepared the metadata. Luke supplied direction and scope.
+fidelity:
+  divergences: >-
+    Uses a topological quotient of complex points. The Hodge subspace
+    is a parameter. The compact quotient in coordinates is identified
+    with the abstract period quotient by an additive isomorphism.
+    The finite matrices use monomial bases. Their geometric interpretation
+    and genericity are outside the proof. Novelty is unknown.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Agent-assisted statement comparison and local Lean checks.
+    No independent human review of this formalization is claimed.
+alignment:
+  namespace: PeriodFibres.Quartic.Geometry
+  statements:
+    - source: "Integral homology underlying the intermediate Jacobian"
+      lean: PeriodFibres.Quartic.Geometry.integral_finiteness
+      module: Solution
+      status: proved
+      note: "Finite generation, without a claim about the rank or torsion."
+    - source: "Period quotient underlying the intermediate Jacobian"
+      lean: PeriodFibres.Quartic.Geometry.compact_periods
+      module: Solution
+      status: proved
+      note: "Compactness assumes the displayed splitting."
+    - source: "Reproducible cross-check of Appendix A, Fermat and mixed quartics"
+      lean: PeriodFibres.Quartic.Geometry.appendix_ranks
+      module: Solution
+      status: proved
+      note: "The fixed, variation and combined ranks are (84,31,115) and (84,34,118)."
+acknowledgements: "Lean and Mathlib contributors."
